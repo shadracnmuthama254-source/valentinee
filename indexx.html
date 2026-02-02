@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pamela, Will You Be My Valentine? 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff2d75, #ff758c, #ffc3a0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    max-width: 520px;
+    backdrop-filter: blur(10px);
+    z-index: 2;
+}
+
+h1 { font-size: 2.3rem; margin-bottom: 10px; }
+h2 { font-weight: normal; }
+
+.poem {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 25px 0;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.2s;
+}
+
+button:hover { transform: scale(1.1); }
+
+.yes { background: #ff2d75; color: white; }
+.no { background: white; color: #ff2d75; }
+.music { background: rgba(255,255,255,0.3); color: white; }
+
+.signature {
+    margin-top: 25px;
+    font-style: italic;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.hearts span {
+    position: absolute;
+    animation: float 6s linear infinite;
+    font-size: 22px;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div class="card" id="card">
+    <h1>Pamela 💕</h1>
+
+    <div class="poem">
+        Roses aren’t enough to say how I feel,<br>
+        Because what I feel for you is honest and real.<br>
+        In your smile I find my peace,<br>
+        In your presence, my worries cease.<br><br>
+
+        This Valentine’s, I choose you again,<br>
+        Not just today, but again and again.<br>
+        So here’s my heart, simple and true,<br>
+        Hoping it finds a home in you. 💖
+    </div>
+
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <button class="yes" onclick="accept()">YES 💕</button>
+    <button class="no" onclick="decline()">No 🙈</button><br>
+
+    <button class="music" onclick="playMusic()">Play Music 🎶</button>
+
+    <div class="signature">
+        — From Shadrac Muthama ❤️
+    </div>
+</div>
+
+<!-- Hidden YouTube Player (Try Me - Jason Derulo) -->
+<iframe id="player" width="0" height="0"
+src="https://www.youtube.com/embed/8k3Z3J6mV2U?enablejsapi=1"
+frameborder="0" allow="autoplay">
+</iframe>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+let player;
+
+function playMusic() {
+    if (!player) {
+        player = new YT.Player('player', {
+            events: {
+                'onReady': function (event) {
+                    event.target.playVideo();
+                }
+            }
+        });
+    } else {
+        player.playVideo();
+    }
+}
+
+function accept() {
+    document.getElementById("card").innerHTML = `
+        <h1>She Said YES 💖🎉</h1>
+        <p style="font-size:1.2rem; line-height:1.6;">
+            Pamela, thank you for choosing me.<br>
+            This Valentine’s just became unforgettable.<br><br>
+            I can’t wait to create beautiful memories with you ❤️
+        </p>
+        <h2>Happy Valentine’s Day 💘</h2>
+        <div class="signature">— From Shadrac Muthama</div>
+    `;
+}
+
+function decline() {
+    alert("Hmm 😅 Are you sure? My heart is still waiting 💗");
+}
+
+function createHearts() {
+    const hearts = document.querySelector('.hearts');
+    const heart = document.createElement('span');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+    hearts.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHearts, 500);
+</script>
+
+</body>
+</html>
